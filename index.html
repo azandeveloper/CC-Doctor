@@ -40,6 +40,103 @@
             overflow-x: hidden;
         }
 
+        /* Login Page */
+        #login-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px var(--glow-color);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-input {
+            padding: 12px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            border-radius: 3px;
+            font-size: 1rem;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 5px var(--glow-color);
+        }
+
+        .login-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--accent-color);
+            padding: 12px;
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1rem;
+        }
+
+        .login-btn:hover {
+            background-color: rgba(0, 100, 0, 0.2);
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+
+        .support-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .support-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .support-btn:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 5px var(--glow-color);
+        }
+
         /* Scanline Overlay */
         body::before {
             content: "";
@@ -667,53 +764,1663 @@
                 margin-right: 0;
                 margin-bottom: 5px;
             }
+
+            .login-container {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header id="main-header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <span class="logo-icon">⚕️</span>
-                    <span class="glitch" data-text="CC Doctor">CC Doctor</span>
+    <!-- Login Page -->
+    <div id="login-page">
+        <div class="login-container">
+            <div class="login-logo glitch" data-text="CC Doctor">CC Doctor</div>
+            <form class="login-form" id="login-form">
+                <input type="text" class="login-input" id="username" placeholder="Username" required>
+                <input type="password" class="login-input" id="password" placeholder="Password" required>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <div class="support-section">
+                <button class="support-btn" id="support-btn">Get your username and password</button>
+                <div id="support-options" style="display: none;">
+                    <button class="support-btn" id="whatsapp-btn">WhatsApp</button>
+                    <button class="support-btn" id="email-btn">Email</button>
                 </div>
-                <div class="user-name" id="user-name">Azan</div>
             </div>
         </div>
-    </header>
+    </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1 class="glitch" data-text="Advanced Credit Card Tools">Advanced Credit Card Tools</h1>
-            <p>Comprehensive suite of credit card utilities for testing and validation purposes.</p>
-        </div>
-    </section>
+    <!-- Main Website -->
+    <div id="main-website" style="display: none;">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="logo-icon">⚕️</span>
+                        <span class="glitch" data-text="CC Doctor">CC Doctor</span>
+                    </div>
+                    <div class="user-name" id="user-name">Azan</div>
+                </div>
+            </div>
+        </header>
 
-    <!-- Main Content -->
-    <main class="container">
-        <!-- Dashboard -->
-        <section id="dashboard" class="tool-section active">
-            <h2>Tool Dashboard</h2>
-            <div class="dashboard">
-                <div class="tool-card" data-tool="cc-checker">
-                    <div class="tool-icon">🔍</div>
-                    <h3>CC Checker</h3>
-                    <p>Validate credit card numbers and check their authenticity using Luhn algorithm.</p>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="glitch" data-text="Advanced Credit Card Tools">Advanced Credit Card Tools</h1>
+                <p>Comprehensive suite of credit card utilities for testing and validation purposes.</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Dashboard -->
+            <section id="dashboard" class="tool-section active">
+                <h2>Tool Dashboard</h2>
+                <div class="dashboard">
+                    <div class="tool-card" data-tool="cc-checker">
+                        <div class="tool-icon">🔍</div>
+                        <h3>CC Checker</h3>
+                        <p>Validate credit card numbers and check their authenticity using Luhn algorithm.</p>
+                    </div>
+                    <div class="tool-card" data-tool="cc-generator">
+                        <div class="tool-icon">🔄</div>
+                        <h3>CC Generator</h3>
+                        <p>Generate valid credit card numbers for testing purposes with customizable options.</p>
+                    </div>
+                    <div class="tool-card" data-tool="bin-checker">
+                        <div class="tool-icon">🔢</div>
+                        <h3>BIN Checker</h3>
+                        <p>Check Bank Identification Number details including bank, country, card type and more.</p>
+                    </div>
+                    <div class="tool-card" data-tool="bin-generator">
+                        <div class="tool-icon">📇</div>
+                        <h3>BIN Generator</h3>
+                        <p>Generate valid BIN numbers based on card type, country, and other parameters.</p>
+                    </div>
                 </div>
-                <div class="tool-card" data-tool="cc-generator">
-                    <div class="tool-icon">🔄</div>
-                    <h3>CC Generator</h3>
-                    <p>Generate valid credit card numbers for testing purposes with customizable options.</p>
+            </section>
+
+            <!-- CC Checker Tool -->
+            <section id="cc-checker" class="tool-section">
+                <div class="tool-header">
+                    <h2>Credit Card Checker</h2>
+                    <button class="back-btn">← Back to Dashboard</button>
                 </div>
-                <div class="tool-card" data-tool="bin-checker">
-                    <div class="tool-icon">🔢</div>
-                    <h3>BIN Checker</h3>
-                    <p>Check Bank Identification Number details including bank, country, card type and more.</p>
+                
+                <div class="mode-tabs">
+                    <div class="mode-tab active" data-mode="single">Single Check</div>
+                    <div class="mode-tab" data-mode="bulk">Bulk Check</div>
                 </div>
-                <div class="tool-card" data-tool="bin-generator">
-                    <div class="tool-icon">📇</div>
-                    <h3>BIN Generator</h3>
-                    <p>Generate valid BIN numbers based on card type, country, and
+                
+                <div id="single" class="mode-content active">
+                    <form id="cc-checker-form">
+                        <div class="form-group">
+                            <label for="cc-number">Credit Card Number</label>
+                            <input type="text" id="cc-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-group">
+                            <label for="cc-expiry">Expiry Date (MM/YY)</label>
+                            <input type="text" id="cc-expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cc-cvv">CVV Code</label>
+                            <input type="text" id="cc-cvv" placeholder="123" maxlength="4">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Validate Card</button>
+                    </form>
+                </div>
+                
+                <div id="bulk" class="mode-content">
+                    <form id="bulk-cc-checker-form">
+                        <div class="form-group">
+                            <label for="bulk-cc-numbers">Credit Card Numbers (one per line)</label>
+                            <textarea id="bulk-cc-numbers" class="bulk-input" placeholder="1234567890123456&#10;9876543210987654"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Validate All Cards</button>
+                    </form>
+                </div>
+                
+                <div id="cc-checker-results" class="results">
+                    <h3>Validation Results</h3>
+                    <div id="single-results">
+                        <div class="result-item">
+                            <span class="result-label">Status:</span> <span id="validation-status"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Card Type:</span> <span id="card-type"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Formatted Number:</span> <span id="formatted-number"></span>
+                        </div>
+                    </div>
+                    <div id="bulk-results" class="bulk-results">
+                        <!-- Bulk results will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- CC Generator Tool -->
+            <section id="cc-generator" class="tool-section">
+                <div class="tool-header">
+                    <h2>Credit Card Generator</h2>
+                    <button class="back-btn">← Back to Dashboard</button>
+                </div>
+                <div class="mode-tabs">
+                    <div class="mode-tab active" data-mode="basic">Basic Mode</div>
+                    <div class="mode-tab" data-mode="advanced">Advanced Mode</div>
+                    <div class="mode-tab" data-mode="bulk-cc-gen">Bulk Generator</div>
+                </div>
+                
+                <div class="theme-selector">
+                    <button class="theme-btn active" data-theme="simple">Simple Cards</button>
+                    <button class="theme-btn" data-theme="full">Full Cards</button>
+                </div>
+                
+                <div id="basic" class="mode-content active">
+                    <form id="basic-cc-generator-form">
+                        <div class="form-group">
+                            <label for="basic-card-type">Card Type</label>
+                            <select id="basic-card-type">
+                                <option value="visa">Visa</option>
+                                <option value="mastercard">Mastercard</option>
+                                <option value="amex">American Express</option>
+                                <option value="discover">Discover</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="basic-country">Country</label>
+                            <select id="basic-country">
+                                <option value="us">United States</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="ca">Canada</option>
+                                <option value="au">Australia</option>
+                                <option value="de">Germany</option>
+                                <option value="fr">France</option>
+                                <option value="jp">Japan</option>
+                                <option value="in">India</option>
+                                <option value="bd">Bangladesh</option>
+                                <option value="pk">Pakistan</option>
+                                <option value="br">Brazil</option>
+                                <option value="ru">Russia</option>
+                                <option value="cn">China</option>
+                                <option value="mx">Mexico</option>
+                                <option value="it">Italy</option>
+                                <option value="es">Spain</option>
+                                <option value="nl">Netherlands</option>
+                                <option value="se">Sweden</option>
+                                <option value="no">Norway</option>
+                                <option value="dk">Denmark</option>
+                                <option value="fi">Finland</option>
+                                <option value="pl">Poland</option>
+                                <option value="tr">Turkey</option>
+                                <option value="sa">Saudi Arabia</option>
+                                <option value="ae">UAE</option>
+                                <option value="za">South Africa</option>
+                                <option value="eg">Egypt</option>
+                                <option value="ng">Nigeria</option>
+                                <option value="ke">Kenya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="basic-quantity">Quantity (1-100)</label>
+                            <input type="number" id="basic-quantity" min="1" max="100" value="5">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Generate Cards</button>
+                    </form>
+                </div>
+                <div id="advanced" class="mode-content">
+                    <form id="advanced-cc-generator-form">
+                        <div class="form-group">
+                            <label for="advanced-card-type">Card Type</label>
+                            <select id="advanced-card-type">
+                                <option value="visa">Visa</option>
+                                <option value="mastercard">Mastercard</option>
+                                <option value="amex">American Express</option>
+                                <option value="discover">Discover</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="advanced-country">Country</label>
+                            <select id="advanced-country">
+                                <option value="us">United States</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="ca">Canada</option>
+                                <option value="au">Australia</option>
+                                <option value="de">Germany</option>
+                                <option value="fr">France</option>
+                                <option value="jp">Japan</option>
+                                <option value="in">India</option>
+                                <option value="bd">Bangladesh</option>
+                                <option value="pk">Pakistan</option>
+                                <option value="br">Brazil</option>
+                                <option value="ru">Russia</option>
+                                <option value="cn">China</option>
+                                <option value="mx">Mexico</option>
+                                <option value="it">Italy</option>
+                                <option value="es">Spain</option>
+                                <option value="nl">Netherlands</option>
+                                <option value="se">Sweden</option>
+                                <option value="no">Norway</option>
+                                <option value="dk">Denmark</option>
+                                <option value="fi">Finland</option>
+                                <option value="pl">Poland</option>
+                                <option value="tr">Turkey</option>
+                                <option value="sa">Saudi Arabia</option>
+                                <option value="ae">UAE</option>
+                                <option value="za">South Africa</option>
+                                <option value="eg">Egypt</option>
+                                <option value="ng">Nigeria</option>
+                                <option value="ke">Kenya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-bin">Custom BIN (first 6 digits)</label>
+                            <input type="text" id="custom-bin" placeholder="123456" maxlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-expiry">Custom Expiry (MM/YY)</label>
+                            <input type="text" id="custom-expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-cvv">Custom CVV</label>
+                            <input type="text" id="custom-cvv" placeholder="123" maxlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="advanced-quantity">Quantity (1-100)</label>
+                            <input type="number" id="advanced-quantity" min="1" max="100" value="5">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Generate Cards</button>
+                    </form>
+                </div>
+                <div id="bulk-cc-gen" class="mode-content">
+                    <form id="bulk-cc-generator-form">
+                        <div class="form-group">
+                            <label for="bulk-card-types">Card Types (comma separated: visa, mastercard, etc.)</label>
+                            <input type="text" id="bulk-card-types" placeholder="visa, mastercard, amex" value="visa, mastercard">
+                        </div>
+                        <div class="form-group">
+                            <label for="bulk-country">Country</label>
+                            <select id="bulk-country">
+                                <option value="us">United States</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="ca">Canada</option>
+                                <option value="au">Australia</option>
+                                <option value="de">Germany</option>
+                                <option value="fr">France</option>
+                                <option value="jp">Japan</option>
+                                <option value="in">India</option>
+                                <option value="bd">Bangladesh</option>
+                                <option value="pk">Pakistan</option>
+                                <option value="br">Brazil</option>
+                                <option value="ru">Russia</option>
+                                <option value="cn">China</option>
+                                <option value="mx">Mexico</option>
+                                <option value="it">Italy</option>
+                                <option value="es">Spain</option>
+                                <option value="nl">Netherlands</option>
+                                <option value="se">Sweden</option>
+                                <option value="no">Norway</option>
+                                <option value="dk">Denmark</option>
+                                <option value="fi">Finland</option>
+                                <option value="pl">Poland</option>
+                                <option value="tr">Turkey</option>
+                                <option value="sa">Saudi Arabia</option>
+                                <option value="ae">UAE</option>
+                                <option value="za">South Africa</option>
+                                <option value="eg">Egypt</option>
+                                <option value="ng">Nigeria</option>
+                                <option value="ke">Kenya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bulk-cc-quantity">Total Quantity (1-500)</label>
+                            <input type="number" id="bulk-cc-quantity" min="1" max="500" value="20">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Generate Bulk Cards</button>
+                    </form>
+                </div>
+                <div id="cc-generator-results" class="results">
+                    <h3>Generated Cards</h3>
+                    <button class="btn copy-btn" id="copy-all-cards">Copy All Cards</button>
+                    <div class="card-preview" id="card-preview-container">
+                        <!-- Generated cards will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- BIN Checker Tool -->
+            <section id="bin-checker" class="tool-section">
+                <div class="tool-header">
+                    <h2>BIN Checker</h2>
+                    <button class="back-btn">← Back to Dashboard</button>
+                </div>
+                
+                <div class="mode-tabs">
+                    <div class="mode-tab active" data-mode="single-bin">Single BIN</div>
+                    <div class="mode-tab" data-mode="bulk-bin">Bulk BIN Check</div>
+                </div>
+                
+                <div id="single-bin" class="mode-content active">
+                    <form id="bin-checker-form">
+                        <div class="form-group">
+                            <label for="bin-number">BIN Number (6 digits)</label>
+                            <input type="text" id="bin-number" placeholder="123456" maxlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Check BIN</button>
+                    </form>
+                </div>
+                
+                <div id="bulk-bin" class="mode-content">
+                    <form id="bulk-bin-checker-form">
+                        <div class="form-group">
+                            <label for="bulk-bin-numbers">BIN Numbers (one per line)</label>
+                            <textarea id="bulk-bin-numbers" class="bulk-input" placeholder="123456&#10;654321"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Check All BINs</button>
+                    </form>
+                </div>
+                
+                <div id="bin-checker-results" class="results">
+                    <h3>BIN Information</h3>
+                    <div id="single-bin-results">
+                        <div class="result-item">
+                            <span class="result-label">Card Type:</span> <span id="bin-card-type"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Country:</span> <span id="bin-country"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Bank/Issuer:</span> <span id="bin-bank"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Card Level:</span> <span id="bin-level"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Scheme:</span> <span id="bin-scheme"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Brand:</span> <span id="bin-brand"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Prepaid:</span> <span id="bin-prepaid"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Commercial:</span> <span id="bin-commercial"></span>
+                        </div>
+                    </div>
+                    <div id="bulk-bin-results" class="bulk-results">
+                        <!-- Bulk BIN results will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- BIN Generator Tool -->
+            <section id="bin-generator" class="tool-section">
+                <div class="tool-header">
+                    <h2>BIN Generator</h2>
+                    <button class="back-btn">← Back to Dashboard</button>
+                </div>
+                <form id="bin-generator-form">
+                    <div class="form-group">
+                        <label for="bin-gen-card-type">Card Type</label>
+                        <select id="bin-gen-card-type">
+                            <option value="visa">Visa</option>
+                            <option value="mastercard">Mastercard</option>
+                            <option value="amex">American Express</option>
+                            <option value="discover">Discover</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bin-gen-country">Country</label>
+                        <select id="bin-gen-country">
+                            <option value="us">United States</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="ca">Canada</option>
+                            <option value="au">Australia</option>
+                            <option value="de">Germany</option>
+                            <option value="fr">France</option>
+                            <option value="jp">Japan</option>
+                            <option value="in">India</option>
+                            <option value="bd">Bangladesh</option>
+                            <option value="pk">Pakistan</option>
+                            <option value="br">Brazil</option>
+                            <option value="ru">Russia</option>
+                            <option value="cn">China</option>
+                            <option value="mx">Mexico</option>
+                            <option value="it">Italy</option>
+                            <option value="es">Spain</option>
+                            <option value="nl">Netherlands</option>
+                            <option value="se">Sweden</option>
+                            <option value="no">Norway</option>
+                            <option value="dk">Denmark</option>
+                            <option value="fi">Finland</option>
+                            <option value="pl">Poland</option>
+                            <option value="tr">Turkey</option>
+                            <option value="sa">Saudi Arabia</option>
+                            <option value="ae">UAE</option>
+                            <option value="za">South Africa</option>
+                            <option value="eg">Egypt</option>
+                            <option value="ng">Nigeria</option>
+                            <option value="ke">Kenya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bin-gen-quantity">Quantity (1-100)</label>
+                        <input type="number" id="bin-gen-quantity" min="1" max="100" value="10">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Generate BINs</button>
+                </form>
+                <div id="bin-generator-results" class="results">
+                    <h3>Generated BINs</h3>
+                    <div id="bin-list">
+                        <!-- Generated BINs will appear here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-name">Azan</div>
+                <p>Advanced Credit Card Tools Platform</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Login Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginPage = document.getElementById('login-page');
+            const mainWebsite = document.getElementById('main-website');
+            const loginForm = document.getElementById('login-form');
+            const supportBtn = document.getElementById('support-btn');
+            const supportOptions = document.getElementById('support-options');
+            const whatsappBtn = document.getElementById('whatsapp-btn');
+            const emailBtn = document.getElementById('email-btn');
+            
+            // Check if user is already logged in
+            if (localStorage.getItem('loggedIn') === 'true') {
+                loginPage.style.display = 'none';
+                mainWebsite.style.display = 'block';
+            }
+            
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username === 'Azan07' && password === 'AzanKhan07') {
+                    localStorage.setItem('loggedIn', 'true');
+                    loginPage.style.display = 'none';
+                    mainWebsite.style.display = 'block';
+                } else {
+                    alert('Invalid username or password');
+                }
+            });
+            
+            // Support button click
+            supportBtn.addEventListener('click', function() {
+                supportOptions.style.display = supportOptions.style.display === 'none' ? 'block' : 'none';
+            });
+            
+            // WhatsApp button click
+            whatsappBtn.addEventListener('click', function() {
+                const message = encodeURIComponent('Hey Azan I want user name and password for Carding website');
+                window.open(`https://wa.me/03469531271?text=${message}`, '_blank');
+            });
+            
+            // Email button click
+            emailBtn.addEventListener('click', function() {
+                window.open('mailto:jameelpardesy@gmail.com', '_blank');
+            });
+            
+            // Scroll to hide header
+            let lastScrollTop = 0;
+            const header = document.getElementById('main-header');
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    // Scrolling down
+                    header.classList.add('header-hidden');
+                } else {
+                    // Scrolling up
+                    header.classList.remove('header-hidden');
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+            
+            // Tool navigation
+            const toolCards = document.querySelectorAll('.tool-card');
+            const toolSections = document.querySelectorAll('.tool-section');
+            const backButtons = document.querySelectorAll('.back-btn');
+            const userName = document.getElementById('user-name');
+            
+            // Show dashboard
+            function showDashboard() {
+                toolSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById('dashboard').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                userName.textContent = "Azan";
+            }
+            
+            // Show specific tool
+            function showTool(toolId) {
+                toolSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(toolId).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                userName.textContent = "Azan - " + document.getElementById(toolId).querySelector('h2').textContent;
+            }
+            
+            // Tool card click events
+            toolCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const toolId = this.getAttribute('data-tool');
+                    showTool(toolId);
+                });
+            });
+            
+            // Back button click events
+            backButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    showDashboard();
+                });
+            });
+            
+            // Mode tabs for all tools
+            const modeTabs = document.querySelectorAll('.mode-tab');
+            
+            modeTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const toolSection = this.closest('.tool-section');
+                    const mode = this.getAttribute('data-mode');
+                    
+                    // Update active tab
+                    const parentTabs = toolSection.querySelectorAll('.mode-tab');
+                    parentTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active content
+                    const modeContents = toolSection.querySelectorAll('.mode-content');
+                    modeContents.forEach(content => content.classList.remove('active'));
+                    toolSection.querySelector(`#${mode}`).classList.add('active');
+                    
+                    // Clear results when switching modes
+                    const results = toolSection.querySelector('.results');
+                    if (results) {
+                        results.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Theme selector for CC Generator
+            const themeBtns = document.querySelectorAll('.theme-btn');
+            let currentTheme = 'simple';
+            
+            themeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    currentTheme = theme;
+                    
+                    // Update active theme button
+                    themeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // CC Checker Form
+            const ccCheckerForm = document.getElementById('cc-checker-form');
+            const ccNumberInput = document.getElementById('cc-number');
+            const ccExpiryInput = document.getElementById('cc-expiry');
+            const ccCvvInput = document.getElementById('cc-cvv');
+            const ccCheckerResults = document.getElementById('cc-checker-results');
+            const singleResults = document.getElementById('single-results');
+            const bulkResults = document.getElementById('bulk-results');
+            const bulkCCCheckerForm = document.getElementById('bulk-cc-checker-form');
+            const bulkCCNumbers = document.getElementById('bulk-cc-numbers');
+            
+            // Format credit card number with spaces
+            ccNumberInput.addEventListener('input', function() {
+                let value = this.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formattedValue = '';
+                
+                for (let i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) {
+                        formattedValue += ' ';
+                    }
+                    formattedValue += value[i];
+                }
+                
+                this.value = formattedValue;
+            });
+            
+            // Format expiry date
+            ccExpiryInput.addEventListener('input', function() {
+                let value = this.value.replace(/\D/g, '');
+                
+                if (value.length >= 2) {
+                    this.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                } else {
+                    this.value = value;
+                }
+            });
+            
+            // CC Checker form submission
+            ccCheckerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const cardNumber = ccNumberInput.value.replace(/\s/g, '');
+                const expiry = ccExpiryInput.value;
+                const cvv = ccCvvInput.value;
+                
+                // Validate inputs
+                if (!cardNumber) {
+                    alert('Please enter a credit card number');
+                    return;
+                }
+                
+                // Validate card number using Luhn algorithm
+                const isValid = luhnCheck(cardNumber);
+                const cardType = detectCardType(cardNumber);
+                
+                // Update results
+                document.getElementById('validation-status').textContent = isValid ? 'Valid' : 'Invalid';
+                document.getElementById('validation-status').style.color = isValid ? 'var(--success-color)' : 'var(--error-color)';
+                document.getElementById('card-type').textContent = cardType;
+                document.getElementById('formatted-number').textContent = formatCardNumber(cardNumber);
+                
+                // Show single results, hide bulk results
+                singleResults.style.display = 'block';
+                bulkResults.style.display = 'none';
+                
+                // Show results
+                ccCheckerResults.classList.add('active');
+            });
+            
+            // Bulk CC Checker form submission
+            bulkCCCheckerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const cardNumbersText = bulkCCNumbers.value.trim();
+                if (!cardNumbersText) {
+                    alert('Please enter at least one credit card number');
+                    return;
+                }
+                
+                const cardNumbers = cardNumbersText.split('\n').map(num => num.trim()).filter(num => num.length > 0);
+                if (cardNumbers.length === 0) {
+                    alert('Please enter valid credit card numbers');
+                    return;
+                }
+                
+                // Clear previous results
+                bulkResults.innerHTML = '';
+                
+                // Process each card
+                cardNumbers.forEach((cardNumber, index) => {
+                    const cleanNumber = cardNumber.replace(/\s/g, '');
+                    const isValid = luhnCheck(cleanNumber);
+                    const cardType = detectCardType(cleanNumber);
+                    
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'bulk-result-item';
+                    resultItem.innerHTML = `
+                        <div><strong>Card ${index + 1}:</strong> ${formatCardNumber(cleanNumber)}</div>
+                        <div><strong>Type:</strong> ${cardType}</div>
+                        <div><strong>Status:</strong> <span style="color: ${isValid ? 'var(--success-color)' : 'var(--error-color)'}">${isValid ? 'Valid' : 'Invalid'}</span></div>
+                    `;
+                    
+                    bulkResults.appendChild(resultItem);
+                });
+                
+                // Show bulk results, hide single results
+                singleResults.style.display = 'none';
+                bulkResults.style.display = 'block';
+                
+                // Show results
+                ccCheckerResults.classList.add('active');
+            });
+            
+            // CC Generator Forms
+            const basicCCGeneratorForm = document.getElementById('basic-cc-generator-form');
+            const advancedCCGeneratorForm = document.getElementById('advanced-cc-generator-form');
+            const bulkCCGeneratorForm = document.getElementById('bulk-cc-generator-form');
+            const ccGeneratorResults = document.getElementById('cc-generator-results');
+            const cardPreviewContainer = document.getElementById('card-preview-container');
+            const copyAllCardsBtn = document.getElementById('copy-all-cards');
+            
+            // Basic CC Generator form submission
+            basicCCGeneratorForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const cardType = document.getElementById('basic-card-type').value;
+                const country = document.getElementById('basic-country').value;
+                const quantity = parseInt(document.getElementById('basic-quantity').value);
+                
+                generateCreditCards(cardType, country, quantity);
+            });
+            
+            // Advanced CC Generator form submission
+            advancedCCGeneratorForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const cardType = document.getElementById('advanced-card-type').value;
+                const country = document.getElementById('advanced-country').value;
+                const customBin = document.getElementById('custom-bin').value;
+                const customExpiry = document.getElementById('custom-expiry').value;
+                const customCvv = document.getElementById('custom-cvv').value;
+                const quantity = parseInt(document.getElementById('advanced-quantity').value);
+                
+                generateCreditCards(cardType, country, quantity, customBin, customExpiry, customCvv);
+            });
+            
+            // Bulk CC Generator form submission
+            bulkCCGeneratorForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const cardTypesText = document.getElementById('bulk-card-types').value;
+                const country = document.getElementById('bulk-country').value;
+                const quantity = parseInt(document.getElementById('bulk-cc-quantity').value);
+                
+                const cardTypes = cardTypesText.split(',').map(type => type.trim()).filter(type => type);
+                if (cardTypes.length === 0) {
+                    alert('Please enter at least one card type');
+                    return;
+                }
+                
+                generateBulkCreditCards(cardTypes, country, quantity);
+            });
+            
+            // Copy all cards button
+            copyAllCardsBtn.addEventListener('click', function() {
+                const cards = document.querySelectorAll('.card-number');
+                if (cards.length === 0) {
+                    alert('No cards to copy');
+                    return;
+                }
+                
+                let cardText = '';
+                cards.forEach(card => {
+                    cardText += card.textContent + '\n';
+                });
+                
+                navigator.clipboard.writeText(cardText).then(() => {
+                    alert('All cards copied to clipboard!');
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    alert('Failed to copy cards to clipboard');
+                });
+            });
+            
+            // BIN Checker Form
+            const binCheckerForm = document.getElementById('bin-checker-form');
+            const binNumberInput = document.getElementById('bin-number');
+            const binCheckerResults = document.getElementById('bin-checker-results');
+            const singleBinResults = document.getElementById('single-bin-results');
+            const bulkBinResults = document.getElementById('bulk-bin-results');
+            const bulkBinCheckerForm = document.getElementById('bulk-bin-checker-form');
+            const bulkBinNumbers = document.getElementById('bulk-bin-numbers');
+            
+            binCheckerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const bin = binNumberInput.value;
+                
+                if (bin.length !== 6) {
+                    alert('Please enter a 6-digit BIN');
+                    return;
+                }
+                
+                // In a real application, you would query a BIN database
+                // For this demo, we'll simulate the response
+                const binInfo = getBINInfo(bin);
+                
+                // Update results
+                document.getElementById('bin-card-type').textContent = binInfo.cardType;
+                document.getElementById('bin-country').textContent = binInfo.country;
+                document.getElementById('bin-bank').textContent = binInfo.bank;
+                document.getElementById('bin-level').textContent = binInfo.level;
+                document.getElementById('bin-scheme').textContent = binInfo.scheme;
+                document.getElementById('bin-brand').textContent = binInfo.brand;
+                document.getElementById('bin-prepaid').textContent = binInfo.prepaid;
+                document.getElementById('bin-commercial').textContent = binInfo.commercial;
+                
+                // Show single results, hide bulk results
+                singleBinResults.style.display = 'block';
+                bulkBinResults.style.display = 'none';
+                
+                // Show results
+                binCheckerResults.classList.add('active');
+            });
+            
+            // Bulk BIN Checker form submission
+            bulkBinCheckerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const binNumbersText = bulkBinNumbers.value.trim();
+                if (!binNumbersText) {
+                    alert('Please enter at least one BIN number');
+                    return;
+                }
+                
+                const binNumbers = binNumbersText.split('\n').map(bin => bin.trim()).filter(bin => bin.length === 6);
+                if (binNumbers.length === 0) {
+                    alert('Please enter valid 6-digit BIN numbers');
+                    return;
+                }
+                
+                // Clear previous results
+                bulkBinResults.innerHTML = '';
+                
+                // Process each BIN
+                binNumbers.forEach((bin, index) => {
+                    const binInfo = getBINInfo(bin);
+                    
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'bulk-result-item';
+                    resultItem.innerHTML = `
+                        <div><strong>BIN ${index + 1}:</strong> ${bin}</div>
+                        <div><strong>Card Type:</strong> ${binInfo.cardType}</div>
+                        <div><strong>Country:</strong> ${binInfo.country}</div>
+                        <div><strong>Bank:</strong> ${binInfo.bank}</div>
+                        <div><strong>Level:</strong> ${binInfo.level}</div>
+                    `;
+                    
+                    bulkBinResults.appendChild(resultItem);
+                });
+                
+                // Show bulk results, hide single results
+                singleBinResults.style.display = 'none';
+                bulkBinResults.style.display = 'block';
+                
+                // Show results
+                binCheckerResults.classList.add('active');
+            });
+            
+            // BIN Generator Form
+            const binGeneratorForm = document.getElementById('bin-generator-form');
+            const binGeneratorResults = document.getElementById('bin-generator-results');
+            const binList = document.getElementById('bin-list');
+            
+            binGeneratorForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const cardType = document.getElementById('bin-gen-card-type').value;
+                const country = document.getElementById('bin-gen-country').value;
+                const quantity = parseInt(document.getElementById('bin-gen-quantity').value);
+                
+                generateBINs(cardType, country, quantity);
+            });
+            
+            // Utility Functions
+            
+            // Luhn algorithm implementation
+            function luhnCheck(cardNumber) {
+                let sum = 0;
+                let isEven = false;
+                
+                for (let i = cardNumber.length - 1; i >= 0; i--) {
+                    let digit = parseInt(cardNumber.charAt(i), 10);
+                    
+                    if (isEven) {
+                        digit *= 2;
+                        if (digit > 9) {
+                            digit -= 9;
+                        }
+                    }
+                    
+                    sum += digit;
+                    isEven = !isEven;
+                }
+                
+                return (sum % 10) === 0;
+            }
+            
+            // Detect card type from number
+            function detectCardType(cardNumber) {
+                // Visa
+                if (/^4/.test(cardNumber)) {
+                    return 'Visa';
+                }
+                // Mastercard
+                if (/^5[1-5]/.test(cardNumber)) {
+                    return 'Mastercard';
+                }
+                // American Express
+                if (/^3[47]/.test(cardNumber)) {
+                    return 'American Express';
+                }
+                // Discover
+                if (/^6(?:011|5)/.test(cardNumber)) {
+                    return 'Discover';
+                }
+                
+                return 'Unknown';
+            }
+            
+            // Format card number with spaces
+            function formatCardNumber(cardNumber) {
+                return cardNumber.replace(/(.{4})/g, '$1 ').trim();
+            }
+            
+            // Generate credit cards
+            function generateCreditCards(cardType, country, quantity, customBin = '', customExpiry = '', customCvv = '') {
+                // Clear previous results
+                cardPreviewContainer.innerHTML = '';
+                
+                // Generate cards
+                for (let i = 0; i < quantity; i++) {
+                    const card = generateCreditCard(cardType, country, customBin, customExpiry, customCvv);
+                    
+                    let cardElement;
+                    if (currentTheme === 'simple') {
+                        cardElement = document.createElement('div');
+                        cardElement.className = 'card-item';
+                        cardElement.innerHTML = `
+                            <div class="card-number">${formatCardNumber(card.number)}</div>
+                            <div class="card-details">
+                                <span>${card.expiry}</span>
+                                <span>${card.cvv}</span>
+                            </div>
+                            <div class="card-details">
+                                <span>${card.type}</span>
+                                <span style="color: ${luhnCheck(card.number) ? 'var(--success-color)' : 'var(--error-color)'}">${luhnCheck(card.number) ? 'Valid' : 'Invalid'}</span>
+                            </div>
+                            <div class="card-info">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="info-label">BIN:</span>
+                                        <span class="info-value">${card.bin}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">First Name:</span>
+                                        <span class="info-value">${card.firstName}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Last Name:</span>
+                                        <span class="info-value">${card.lastName}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">SSN:</span>
+                                        <span class="info-value">${card.ssn}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Billing Zip:</span>
+                                        <span class="info-value">${card.billingZip}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Email:</span>
+                                        <span class="info-value">${card.email}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Phone:</span>
+                                        <span class="info-value">${card.phone}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Address:</span>
+                                        <span class="info-value">${card.address}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">City:</span>
+                                        <span class="info-value">${card.city}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">State:</span>
+                                        <span class="info-value">${card.state}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Zip Code:</span>
+                                        <span class="info-value">${card.zipCode}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Password:</span>
+                                        <span class="info-value">${card.password}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Country:</span>
+                                        <span class="info-value">${card.country}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Balance:</span>
+                                        <span class="info-value">$${card.balance}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        cardElement = document.createElement('div');
+                        cardElement.className = 'card-item full-card';
+                        cardElement.innerHTML = `
+                            <div class="card-logo">${card.type}</div>
+                            <div class="card-chip"></div>
+                            <div class="card-number">${formatCardNumber(card.number)}</div>
+                            <div class="card-holder">CARD HOLDER</div>
+                            <div class="card-holder-name">${card.holderName}</div>
+                            <div class="card-expiry">EXPIRES ${card.expiry}</div>
+                            <div class="card-info">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="info-label">BIN:</span>
+                                        <span class="info-value">${card.bin}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">First Name:</span>
+                                        <span class="info-value">${card.firstName}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Last Name:</span>
+                                        <span class="info-value">${card.lastName}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">SSN:</span>
+                                        <span class="info-value">${card.ssn}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Billing Zip:</span>
+                                        <span class="info-value">${card.billingZip}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Email:</span>
+                                        <span class="info-value">${card.email}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Phone:</span>
+                                        <span class="info-value">${card.phone}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Address:</span>
+                                        <span class="info-value">${card.address}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">City:</span>
+                                        <span class="info-value">${card.city}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">State:</span>
+                                        <span class="info-value">${card.state}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Zip Code:</span>
+                                        <span class="info-value">${card.zipCode}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Password:</span>
+                                        <span class="info-value">${card.password}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Country:</span>
+                                        <span class="info-value">${card.country}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Balance:</span>
+                                        <span class="info-value">$${card.balance}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    cardPreviewContainer.appendChild(cardElement);
+                }
+                
+                // Show results
+                ccGeneratorResults.classList.add('active');
+            }
+            
+            // Generate bulk credit cards with multiple types
+            function generateBulkCreditCards(cardTypes, country, totalQuantity) {
+                // Clear previous results
+                cardPreviewContainer.innerHTML = '';
+                
+                // Calculate how many of each type
+                const cardsPerType = Math.floor(totalQuantity / cardTypes.length);
+                let remainingCards = totalQuantity % cardTypes.length;
+                
+                // Generate cards for each type
+                cardTypes.forEach((cardType, index) => {
+                    let quantity = cardsPerType;
+                    if (index < remainingCards) {
+                        quantity++;
+                    }
+                    
+                    for (let i = 0; i < quantity; i++) {
+                        const card = generateCreditCard(cardType, country);
+                        
+                        let cardElement;
+                        if (currentTheme === 'simple') {
+                            cardElement = document.createElement('div');
+                            cardElement.className = 'card-item';
+                            cardElement.innerHTML = `
+                                <div class="card-number">${formatCardNumber(card.number)}</div>
+                                <div class="card-details">
+                                    <span>${card.expiry}</span>
+                                    <span>${card.cvv}</span>
+                                </div>
+                                <div class="card-details">
+                                    <span>${card.type}</span>
+                                    <span style="color: ${luhnCheck(card.number) ? 'var(--success-color)' : 'var(--error-color)'}">${luhnCheck(card.number) ? 'Valid' : 'Invalid'}</span>
+                                </div>
+                                <div class="card-info">
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <span class="info-label">BIN:</span>
+                                            <span class="info-value">${card.bin}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">First Name:</span>
+                                            <span class="info-value">${card.firstName}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Last Name:</span>
+                                            <span class="info-value">${card.lastName}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">SSN:</span>
+                                            <span class="info-value">${card.ssn}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Billing Zip:</span>
+                                            <span class="info-value">${card.billingZip}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Email:</span>
+                                            <span class="info-value">${card.email}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Phone:</span>
+                                            <span class="info-value">${card.phone}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Address:</span>
+                                            <span class="info-value">${card.address}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">City:</span>
+                                            <span class="info-value">${card.city}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">State:</span>
+                                            <span class="info-value">${card.state}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Zip Code:</span>
+                                            <span class="info-value">${card.zipCode}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Password:</span>
+                                            <span class="info-value">${card.password}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Country:</span>
+                                            <span class="info-value">${card.country}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Balance:</span>
+                                            <span class="info-value">$${card.balance}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            cardElement = document.createElement('div');
+                            cardElement.className = 'card-item full-card';
+                            cardElement.innerHTML = `
+                                <div class="card-logo">${card.type}</div>
+                                <div class="card-chip"></div>
+                                <div class="card-number">${formatCardNumber(card.number)}</div>
+                                <div class="card-holder">CARD HOLDER</div>
+                                <div class="card-holder-name">${card.holderName}</div>
+                                <div class="card-expiry">EXPIRES ${card.expiry}</div>
+                                <div class="card-info">
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <span class="info-label">BIN:</span>
+                                            <span class="info-value">${card.bin}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">First Name:</span>
+                                            <span class="info-value">${card.firstName}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Last Name:</span>
+                                            <span class="info-value">${card.lastName}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">SSN:</span>
+                                            <span class="info-value">${card.ssn}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Billing Zip:</span>
+                                            <span class="info-value">${card.billingZip}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Email:</span>
+                                            <span class="info-value">${card.email}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Phone:</span>
+                                            <span class="info-value">${card.phone}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Address:</span>
+                                            <span class="info-value">${card.address}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">City:</span>
+                                            <span class="info-value">${card.city}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">State:</span>
+                                            <span class="info-value">${card.state}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Zip Code:</span>
+                                            <span class="info-value">${card.zipCode}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Password:</span>
+                                            <span class="info-value">${card.password}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Country:</span>
+                                            <span class="info-value">${card.country}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Balance:</span>
+                                            <span class="info-value">$${card.balance}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        
+                        cardPreviewContainer.appendChild(cardElement);
+                    }
+                });
+                
+                // Show results
+                ccGeneratorResults.classList.add('active');
+            }
+            
+            // Generate a single credit card with full details
+            function generateCreditCard(cardType, country, customBin = '', customExpiry = '', customCvv = '') {
+                let bin;
+                let length;
+                
+                // Set BIN and length based on card type
+                switch(cardType) {
+                    case 'visa':
+                        bin = customBin || '4' + getRandomDigits(5);
+                        length = 16;
+                        break;
+                    case 'mastercard':
+                        bin = customBin || '5' + (Math.floor(Math.random() * 5) + 1) + getRandomDigits(4);
+                        length = 16;
+                        break;
+                    case 'amex':
+                        bin = customBin || '3' + (Math.random() > 0.5 ? '4' : '7') + getRandomDigits(4);
+                        length = 15;
+                        break;
+                    case 'discover':
+                        bin = customBin || '6011' + getRandomDigits(2);
+                        length = 16;
+                        break;
+                    default:
+                        bin = customBin || '4' + getRandomDigits(5);
+                        length = 16;
+                }
+                
+                // Generate the rest of the card number
+                let number = bin;
+                while (number.length < length - 1) {
+                    number += Math.floor(Math.random() * 10);
+                }
+                
+                // Calculate check digit using Luhn algorithm
+                number += calculateLuhnCheckDigit(number);
+                
+                // Generate expiry date if not provided
+                const expiry = customExpiry || generateExpiryDate();
+                
+                // Generate CVV if not provided
+                let cvv;
+                if (customCvv) {
+                    cvv = customCvv;
+                } else {
+                    cvv = cardType === 'amex' ? 
+                        getRandomDigits(4) : 
+                        getRandomDigits(3);
+                }
+                
+                // Generate holder name
+                const nameStyles = [
+                    "Azan Khan",
+                    "Malik Azan",
+                    "Azan King",
+                    "Azan Team 07",
+                    "The Azan",
+                    "Azan Pro",
+                    "Azan Master",
+                    "King Azan",
+                    "Azan Boss",
+                    "Azan VIP"
+                ];
+                const holderName = nameStyles[Math.floor(Math.random() * nameStyles.length)];
+                
+                // Generate personal information
+                const firstName = generateFirstName();
+                const lastName = generateLastName();
+                const ssn = generateSSN();
+                const billingZip = generateZipCode();
+                const email = generateEmail(firstName, lastName);
+                const phone = generatePhoneNumber();
+                const address = generateAddress();
+                const city = generateCity();
+                const state = generateState();
+                const zipCode = generateZipCode();
+                const password = generatePassword();
+                const balance = generateBalance();
+                
+                // Get country name
+                const countries = {
+                    'us': 'United States',
+                    'uk': 'United Kingdom',
+                    'ca': 'Canada',
+                    'au': 'Australia',
+                    'de': 'Germany',
+                    'fr': 'France',
+                    'jp': 'Japan',
+                    'in': 'India',
+                    'bd': 'Bangladesh',
+                    'pk': 'Pakistan',
+                    'br': 'Brazil',
+                    'ru': 'Russia',
+                    'cn': 'China',
+                    'mx': 'Mexico',
+                    'it': 'Italy',
+                    'es': 'Spain',
+                    'nl': 'Netherlands',
+                    'se': 'Sweden',
+                    'no': 'Norway',
+                    'dk': 'Denmark',
+                    'fi': 'Finland',
+                    'pl': 'Poland',
+                    'tr': 'Turkey',
+                    'sa': 'Saudi Arabia',
+                    'ae': 'UAE',
+                    'za': 'South Africa',
+                    'eg': 'Egypt',
+                    'ng': 'Nigeria',
+                    'ke': 'Kenya'
+                };
+                
+                const countryName = countries[country] || 'United States';
+                
+                return {
+                    number: number,
+                    expiry: expiry,
+                    cvv: cvv,
+                    type: cardType.charAt(0).toUpperCase() + cardType.slice(1),
+                    country: countryName,
+                    holderName: holderName,
+                    bin: bin,
+                    firstName: firstName,
+                    lastName: lastName,
+                    ssn: ssn,
+                    billingZip: billingZip,
+                    email: email,
+                    phone: phone,
+                    address: address,
+                    city: city,
+                    state: state,
+                    zipCode: zipCode,
+                    password: password,
+                    balance: balance
+                };
+            }
+            
+            // Helper functions for generating personal information
+            function generateFirstName() {
+                const firstNames = ['John', 'Jane', 'Michael', 'Sarah', 'David', 'Emily', 'James', 'Emma', 'Robert', 'Olivia'];
+                return firstNames[Math.floor(Math.random() * firstNames.length)];
+            }
+            
+            function generateLastName() {
+                const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'];
+                return lastNames[Math.floor(Math.random() * lastNames.length)];
+            }
+            
+            function generateSSN() {
+                return `${getRandomDigits(3)}-${getRandomDigits(2)}-${getRandomDigits(4)}`;
+            }
+            
+            function generateZipCode() {
+                return getRandomDigits(5);
+            }
+            
+            function generateEmail(firstName, lastName) {
+                const domains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com'];
+                const domain = domains[Math.floor(Math.random() * domains.length)];
+                return `${firstName.toLowerCase()}.${lastName.toLowerCase()}@${domain}`;
+            }
+            
+            function generatePhoneNumber() {
+                return `+1-${getRandomDigits(3)}-${getRandomDigits(3)}-${getRandomDigits(4)}`;
+            }
+            
+            function generateAddress() {
+                const streets = ['Main St', 'Oak Ave', 'Maple Dr', 'Elm St', 'Pine Rd', 'Cedar Ln', 'Birch St', 'Willow Ave'];
+                const street = streets[Math.floor(Math.random() * streets.length)];
+                return `${Math.floor(Math.random() * 9999) + 1} ${street}`;
+            }
+            
+            function generateCity() {
+                const cities = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio', 'San Diego'];
+                return cities[Math.floor(Math.random() * cities.length)];
+            }
+            
+            function generateState() {
+                const states = ['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA'];
+                return states[Math.floor(Math.random() * states.length)];
+            }
+            
+            function generatePassword() {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%';
+                let password = '';
+                for (let i = 0; i < 10; i++) {
+                    password += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return password;
+            }
+            
+            function generateBalance() {
+                return (Math.random() * 10000).toFixed(2);
+            }
+            
+            // Calculate Luhn check digit
+            function calculateLuhnCheckDigit(number) {
+                let sum = 0;
+                let isEven = false;
+                
+                for (let i = number.length - 1; i >= 0; i--) {
+                    let digit = parseInt(number.charAt(i), 10);
+                    
+                    if (isEven) {
+                        digit *= 2;
+                        if (digit > 9) {
+                            digit -= 9;
+                        }
+                    }
+                    
+                    sum += digit;
+                    isEven = !isEven;
+                }
+                
+                return (10 - (sum % 10)) % 10;
+            }
+            
+            // Generate random digits
+            function getRandomDigits(count) {
+                let result = '';
+                for (let i = 0; i < count; i++) {
+                    result += Math.floor(Math.random() * 10);
+                }
+                return result;
+            }
+            
+            // Generate expiry date (MM/YY)
+            function generateExpiryDate() {
+                const currentYear = new Date().getFullYear();
+                const year = currentYear + Math.floor(Math.random() * 5) + 1;
+                const month = Math.floor(Math.random() * 12) + 1;
+                return `${month.toString().padStart(2, '0')}/${year.toString().substr(2)}`;
+            }
+            
+            // Get BIN information (simulated)
+            function getBINInfo(bin) {
+                // In a real application, this would query a database
+                // For this demo, we'll return mock data based on the BIN
+                
+                const firstDigit = bin.charAt(0);
+                let cardType, country, bank, level, scheme, brand, prepaid, commercial;
+                
+                switch(firstDigit) {
+                    case '4':
+                        cardType = 'Visa';
+                        bank = 'Visa International';
+                        scheme = 'Visa';
+                        brand = 'Visa';
+                        break;
+                    case '5':
+                        cardType = 'Mastercard';
+                        bank = 'Mastercard International';
+                        scheme = 'Mastercard';
+                        brand = 'Mastercard';
+                        break;
+                    case '3':
+                        cardType = 'American Express';
+                        bank = 'American Express';
+                        scheme = 'American Express';
+                        brand = 'American Express';
+                        break;
+                    case '6':
+                        cardType = 'Discover';
+                        bank = 'Discover Financial Services';
+                        scheme = 'Discover';
+                        brand = 'Discover';
+                        break;
+                    default:
+                        cardType = 'Unknown';
+                        bank = 'Unknown';
+                        scheme = 'Unknown';
+                        brand = 'Unknown';
+                }
+                
+                // Mock country based on BIN
+                const countries = {
+                    'us': 'United States',
+                    'uk': 'United Kingdom',
+                    'ca': 'Canada',
+                    'au': 'Australia',
+                    'de': 'Germany',
+                    'fr': 'France',
+                    'jp': 'Japan',
+                    'in': 'India',
+                    'bd': 'Bangladesh',
+                    'pk': 'Pakistan',
+                    'br': 'Brazil',
+                    'ru': 'Russia',
+                    'cn': 'China',
+                    'mx': 'Mexico',
+                    'it': 'Italy',
+                    'es': 'Spain',
+                    'nl': 'Netherlands',
+                    'se': 'Sweden',
+                    'no': 'Norway',
+                    'dk': 'Denmark',
+                    'fi': 'Finland',
+                    'pl': 'Poland',
+                    'tr': 'Turkey',
+                    'sa': 'Saudi Arabia',
+                    'ae': 'UAE',
+                    'za': 'South Africa',
+                    'eg': 'Egypt',
+                    'ng': 'Nigeria',
+                    'ke': 'Kenya'
+                };
+                
+                country = countries[Object.keys(countries)[parseInt(bin.charAt(1)) % Object.keys(countries).length]];
+                
+                // Mock other details
+                const levels = ['Standard', 'Gold', 'Platinum', 'Signature', 'Infinite'];
+                level = levels[parseInt(bin.charAt(2)) % levels.length];
+                
+                prepaid = parseInt(bin.charAt(3)) % 2 === 0 ? 'No' : 'Yes';
+                commercial = parseInt(bin.charAt(4)) % 2 === 0 ? 'No' : 'Yes';
+                
+                return {
+                    cardType,
+                    country,
+                    bank,
+                    level,
+                    scheme,
+                    brand,
+                    prepaid,
+                    commercial
+                };
+            }
+            
+            // Generate BINs
+            function generateBINs(cardType, country, quantity) {
+                // Clear previous results
+                binList.innerHTML = '';
+                
+                // Generate BINs based on card type
+                for (let i = 0; i < quantity; i++) {
+                    let bin;
+                    
+                    switch(cardType) {
+                        case 'visa':
+                            bin = '4' + getRandomDigits(5);
+                            break;
+                        case 'mastercard':
+                            bin = '5' + (Math.floor(Math.random() * 5) + 1) + getRandomDigits(4);
+                            break;
+                        case 'amex':
+                            bin = '3' + (Math.random() > 0.5 ? '4' : '7') + getRandomDigits(4);
+                            break;
+                        case 'discover':
+                            bin = '6011' + getRandomDigits(2);
+                            break;
+                        default:
+                            bin = '4' + getRandomDigits(5);
+                    }
+                    
+                    const binElement = document.createElement('div');
+                    binElement.className = 'result-item';
+                    binElement.innerHTML = `
+                        <span class="result-label">BIN ${i+1}:</span> ${bin}
+                    `;
+                    
+                    binList.appendChild(binElement);
+                }
+                
+                // Show results
+                binGeneratorResults.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
