@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My profile</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>My profile</h1>
+
+      <p>Signed in as <strong>@<%= viewer.handle %></strong></p>
+      <p><a href="/u/<%= viewer.handle %>">View public profile</a></p>
+
+      <form data-async="true" action="/api/profiles/me" method="post" data-method="PUT">
+        <label>
+          Display name
+          <input name="displayName" type="text" value="<%= viewer.displayName %>" required />
+        </label>
+        <label>
+          Handle
+          <input name="handle" type="text" value="<%= viewer.handle %>" required />
+        </label>
+        <label>
+          Bio
+          <textarea name="bio" rows="4"><%= viewer.bio || "" %></textarea>
+        </label>
+        <label>
+          Avatar URL
+          <input name="avatarUrl" type="url" value="<%= viewer.avatarUrl || "" %>" />
+        </label>
+        <button type="submit">Save</button>
+        <p class="form-error" role="alert"></p>
+        <p class="form-success" role="status"></p>
+      </form>
+
+      <form data-async="true" action="/api/auth/logout" method="post" data-success-redirect="/">
+        <button type="submit">Log out</button>
+      </form>
+    </main>
+    <script src="/main.js"></script>
+  </body>
+</html>
