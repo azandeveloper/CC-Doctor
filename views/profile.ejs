@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@<%= profile.handle %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <p><a href="/">Home</a></p>
+
+      <h1><%= profile.displayName %> <small>@<%= profile.handle %></small></h1>
+      <p><%= profile.bio || "" %></p>
+
+      <p>
+        Followers: <span data-follower-count><%= profile.followerCount %></span>
+        · Following: <%= profile.followingCount %>
+      </p>
+
+      <% if (viewer && viewer.userId !== profile.userId) { %>
+        <button
+          data-follow-button
+          data-handle="<%= profile.handle %>"
+          data-following="<%= profile.isFollowing ? 'true' : 'false' %>"
+        >
+          <%= profile.isFollowing ? 'Unfollow' : 'Follow' %>
+        </button>
+      <% } %>
+
+      <% if (!viewer) { %>
+        <p><a href="/login?next=<%= encodeURIComponent('/u/' + profile.handle) %>">Log in</a> to follow</p>
+      <% } %>
+
+      <% if (viewer && viewer.userId === profile.userId) { %>
+        <p><a href="/me">Edit profile</a></p>
+      <% } %>
+    </main>
+    <script src="/main.js"></script>
+  </body>
+</html>
