@@ -1,0 +1,258 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  username      String   @unique
+  displayName   String
+  password      String
+  avatarUrl     String?
+  bio           String?
+  isVerified    Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  lastSeenAt    DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  videos              Video[]
+  comments            Comment[]
+  likes               Like[]
+  follows             Follow[] @relation("follower")
+  following           Follow[] @relation("following")
+  notifications       Notification[]
+  moderationFlags     ModerationFlag[] @relation("reporter")
+  moderatedFlags      ModerationFlag[] @relation("moderator")
+  videoInteractions   VideoInteraction[]
+
+  @@map("users")
+}
+
+model Video {
+  id          String      @id @default(cuid())
+  title       String
+  description String?
+  thumbnailUrl String?
+  videoUrl    String
+  duration    Int         // in seconds
+  fileSize    Int         // in bytes
+  mimeType    String
+  status      VideoStatus @default(UPLOADING)
+  creatorId   String
+  viewCount   Int         @default(0)
+  likeCount   Int         @default(0)
+  commentCount Int        @default(0)
+  shareCount  Int         @default(0)
+  isPublic    Boolean     @default(true)
+  isMonetized Boolean     @default(false)
+  tags        String[]    // PostgreSQL array
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  processedAt DateTime?
+
+  // Relations
+  creator     User @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  comments    Comment[]
+  likes       Like[]
+  interactions VideoInteraction[]
+  moderationFlags ModerationFlag[]
+
+  @@map("videos")
+}
+
+enum VideoStatus {
+  UPLOADING
+  PROCESSING
+  READY
+  FAILED
+  DELETED
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  userId    String
+  videoId   String
+  parentId  String?  // for replies
+  likeCount Int      @default(0)
+  isEdited  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video    Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  parent   Comment? @relation("CommentReplies", fields: [parentId], references: [id])
+  replies  Comment[] @relation("CommentReplies")
+
+  @@map("comments")
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  userId    String
+  videoId   String
+  createdAt DateTime @default(now())
+
+  // Relations
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+  @@map("likes")
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  // Relations
+  follower User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@map("follows")
+}
+
+model Notification {
+  id      String           @id @default(cuid())
+  userId  String
+  type    NotificationType
+  title   String
+  message String
+  data    Json?            // Additional data as JSON
+  isRead  Boolean          @default(false)
+  createdAt DateTime       @default(now())
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+enum NotificationType {
+  LIKE
+  COMMENT
+  FOLLOW
+  VIDEO_UPLOADED
+  VIDEO_PROCESSED
+  MENTION
+  SYSTEM
+}
+
+model ModerationFlag {
+  id           String            @id @default(cuid())
+  targetType   TargetType
+  targetId     String
+  reporterId   String
+  reason       ModerationReason
+  description  String?
+  status       ModerationStatus  @default(PENDING)
+  reviewedBy   String?
+  reviewedAt   DateTime?
+  createdAt    DateTime          @default(now())
+
+  // Relations
+  reporter User @relation("reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  moderator User? @relation("moderator", fields: [reviewedBy], references: [id])
+
+  @@map("moderation_flags")
+}
+
+enum TargetType {
+  VIDEO
+  COMMENT
+  USER
+}
+
+enum ModerationReason {
+  SPAM
+  HATE_SPEECH
+  COPYRIGHT
+  INAPPROPRIATE
+  MISINFORMATION
+  OTHER
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ACTION_TAKEN
+}
+
+model VideoInteraction {
+  id        String          @id @default(cuid())
+  userId    String
+  videoId   String
+  type      InteractionType
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  // Relations
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId, type])
+  @@map("video_interactions")
+}
+
+enum InteractionType {
+  LIKE
+  DISLIKE
+  WATCH
+  SHARE
+  REPORT
+}
+
+// Session management
+model UserSession {
+  id           String   @id @default(cuid())
+  userId       String
+  refreshToken String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@map("user_sessions")
+}
+
+// Analytics and metrics
+model VideoAnalytics {
+  id           String   @id @default(cuid())
+  videoId      String   @unique
+  date         DateTime @default(now())
+  views        Int      @default(0)
+  uniqueViews  Int      @default(0)
+  watchTime    Int      @default(0) // total seconds watched
+  likes        Int      @default(0)
+  dislikes     Int      @default(0)
+  comments     Int      @default(0)
+  shares       Int      @default(0)
+  avgWatchTime Float    @default(0) // percentage watched
+
+  @@unique([videoId, date])
+  @@map("video_analytics")
+}
+
+// Cache for frequently accessed data
+model Cache {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@map("cache")
+}
